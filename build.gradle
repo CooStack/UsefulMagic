@@ -12,6 +12,15 @@ subprojects {
     apply plugin: 'kotlin'
 
     repositories {
+        mavenLocal {
+            content { includeGroup('cn.coostack') }
+        }
+        withType(MavenArtifactRepository).configureEach { repo ->
+            if (repo.url?.host == 'nexus.jsdu.cn') {
+                repo.content { includeGroup('cn.coostack') }
+            }
+        }
+
         mavenCentral()
         maven {
             name = 'GeckoLib'
